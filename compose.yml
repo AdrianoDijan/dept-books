@@ -1,0 +1,28 @@
+services:
+  migrate:
+    image: books:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - sqlite_data:/app/data
+    environment:
+      SQLITE_PATH: /app/data/db.sqlite3
+    command: ["uv", "run", "python3", "manage.py", "migrate"]
+    restart: "no"
+
+  books:
+    image: books:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - sqlite_data:/app/data
+    ports:
+      - "8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  sqlite_data:

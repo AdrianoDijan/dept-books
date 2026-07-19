@@ -1,0 +1,73 @@
+- model: books.author
+  pk: 1
+  fields:
+    name: Adriano Dijan
+    bio: Bio
+    image: 1
+    date_of_birth: "2000-07-01"
+    user: 2
+- model: books.authorrequest
+  pk: 1
+  fields:
+    created_at: "2026-06-30T00:27:49.953Z"
+    updated_at: "2026-06-30T00:28:01.985Z"
+    name: Adriano Dijan
+    bio: Bio
+    image: 1
+    date_of_birth: "2000-07-01"
+    email: adriano@example.com
+    approved: true
+- model: books.book
+  pk: 1
+  fields:
+    title: The Horror Drama Edited
+    isbn: "1234123432521"
+    book_author: 1
+    image: 1
+    categories:
+      - 3
+- model: books.category
+  pk: 1
+  fields:
+    name: Horror
+    category_slug: horror
+- model: books.category
+  pk: 2
+  fields:
+    name: Drama
+    category_slug: drama
+- model: books.category
+  pk: 3
+  fields:
+    name: Comedy
+    category_slug: comedy
+- model: auth.user
+  pk: 1
+  fields:
+    password: pbkdf2_sha256$1200000$p7cq7A0SemUyLQkYcVQdfg$9t0MaiPdcObzRgXbgaCcHQvM+chWACK0AfGj3aQueJ0=
+    last_login: "2026-06-30T00:27:55.255Z"
+    is_superuser: true
+    username: admin
+    first_name: ""
+    last_name: ""
+    email: admin@example.com
+    is_staff: true
+    is_active: true
+    date_joined: "2026-06-30T00:26:27.710Z"
+    groups: []
+    user_permissions: []
+- model: auth.user
+  pk: 2
+  fields:
+    password: pbkdf2_sha256$1200000$I1rETrZPHyM7hiGy4x6DUn$bNkHkSY0h1/lgpfIyRMfl+z2rEMr1j81Iyt6960oLNE=
+    last_login: null
+    is_superuser: false
+    username: adriano@example.com
+    first_name: Adriano
+    last_name: Dijan
+    email: adriano@example.com
+    is_staff: false
+    is_active: true
+    date_joined: "2026-06-30T00:28:01.877Z"
+    groups: []
+    user_permissions: []

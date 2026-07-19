@@ -1,0 +1,4 @@
+- name: Use relative imports
+  pattern: "import books\\.books|from books\\.books"
+  filename:
+    - "books/**.py"
